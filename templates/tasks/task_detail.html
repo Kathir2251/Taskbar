@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3>{{ task.title }}</h3>
+                <div>
+                    <a href="{% url 'task_update' task.pk %}" class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-edit"></i> Edit
+                    </a>
+                    <a href="{% url 'task_delete' task.pk %}" class="btn btn-sm btn-outline-danger">
+                        <i class="fas fa-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <span class="badge bg-{{ task.status|lower }} me-2">{{ task.get_status_display }}</span>
+                    <span class="badge bg-{{ task.priority|lower }}">{{ task.get_priority_display }}</span>
+                </div>
+
+                <h5>Description</h5>
+                <p>{{ task.description|linebreaksbr }}</p>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <p><strong>Created by:</strong> {{ task.created_by.username }}</p>
+                        <p><strong>Created at:</strong> {{ task.created_date|date:"F d, Y H:i" }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Assigned to:</strong>
+                            {% if task.assigned_to %}
+                                {{ task.assigned_to.username }}
+                            {% else %}
+                                <span class="text-muted">Unassigned</span>
+                            {% endif %}
+                        </p>
+                        <p><strong>Due date:</strong>
+                            {% if task.due_date %}
+                                {{ task.due_date|date:"F d, Y H:i" }}
+                            {% else %}
+                                <span class="text-muted">No due date</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'task_list' %}" class="btn btn-outline-primary w-100 mb-2">
+                    <i class="fas fa-list"></i> Back to Tasks
+                </a>
+                <a href="{% url 'chat_list' %}" class="btn btn-outline-success w-100">
+                    <i class="fas fa-comments"></i> Discuss in Chat
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
